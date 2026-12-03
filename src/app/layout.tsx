@@ -19,9 +19,15 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// Runs before first paint so the page never flashes the wrong theme.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={font.variable}>
+    <html lang="en" className={font.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <Nav />
         <main className="pb-24 md:pb-0">{children}</main>

@@ -22,7 +22,7 @@ export default function ProCard({ pro }: { pro: Professional }) {
           </span>
         )}
         {pro.rating_count > 0 && (
-          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-white px-2 py-1 text-xs font-semibold">
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-page px-2 py-1 text-xs font-semibold">
             <Star className="h-3 w-3 fill-brand-500 text-brand-500" aria-hidden="true" />
             {Number(pro.rating_avg).toFixed(1)}
           </span>

@@ -17,7 +17,7 @@ export default async function Explore({
 
   const chip = (active: boolean) =>
     `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-      active ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white text-ink hover:bg-surface"
+      active ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-page text-ink hover:bg-surface"
     }`;
 
   return (

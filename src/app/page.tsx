@@ -45,13 +45,13 @@ export default async function Home() {
               const body = (
                 <>
                   {p.badge && (
-                    <span className="inline-block rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-ink">{p.badge}</span>
+                    <span className="inline-block rounded-full bg-page px-2.5 py-1 text-xs font-semibold text-neutral-900">{p.badge}</span>
                   )}
                   <p className="mt-3 text-xl font-semibold">{p.title}</p>
                   {p.subtitle && <p className="mt-1 text-sm text-white/80">{p.subtitle}</p>}
                 </>
               );
-              const cls = "min-w-[85%] snap-start rounded-2xl bg-ink p-5 text-white md:min-w-[380px]";
+              const cls = "min-w-[85%] snap-start rounded-2xl bg-neutral-900 p-5 text-white md:min-w-[380px]";
               return p.link ? (
                 <Link key={p.id} href={p.link} className={cls}>{body}</Link>
               ) : (

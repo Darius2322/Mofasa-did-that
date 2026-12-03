@@ -8,3 +8,11 @@ export function formatDuration(min: number) {
   if (!h) return `${m} min`;
   return m ? `${h} hr ${m} min` : `${h} hr`;
 }
+
+export function formatDateTime(iso: string) {
+  return new Date(iso).toLocaleString("en-KE", {
+    timeZone: "Africa/Nairobi",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+}
