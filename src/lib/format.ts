@@ -16,3 +16,61 @@ export function formatDateTime(iso: string) {
     timeStyle: "short",
   });
 }
+
+export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function formatTime(iso: string) {
+  return new Date(iso).toLocaleTimeString("en-KE", { timeZone: "Africa/Nairobi", hour: "numeric", minute: "2-digit" });
+}
+
+export function nairobiDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
+}
+
+export function nextDays(count: number) {
+  const [y, m, d] = nairobiDate(new Date().toISOString()).split("-").map(Number);
+  return Array.from({ length: count }, (_, i) => {
+    const dt = new Date(Date.UTC(y, m - 1, d + i, 12));
+    return {
+      value: dt.toISOString().slice(0, 10),
+      weekday: dt.toLocaleDateString("en-KE", { weekday: "short", timeZone: "UTC" }),
+      day: dt.getUTCDate(),
+    };
+  });
+}
+
+// Display only. The database recalculates the real deposit when the booking is created.
+export function depositFor(price: number, type: string, value: number) {
+  if (type === "fixed") return Math.min(value, price);
+  if (type === "percent") return Math.round(((price * value) / 100) * 100) / 100;
+  return 0;
+}
+
+export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function formatTime(iso: string) {
+  return new Date(iso).toLocaleTimeString("en-KE", { timeZone: "Africa/Nairobi", hour: "numeric", minute: "2-digit" });
+}
+
+export function nairobiDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
+}
+
+export function nextDays(count: number) {
+  const [y, m, d] = nairobiDate(new Date().toISOString()).split("-").map(Number);
+  return Array.from({ length: count }, (_, i) => {
+    const dt = new Date(Date.UTC(y, m - 1, d + i, 12));
+    return {
+      value: dt.toISOString().slice(0, 10),
+      weekday: dt.toLocaleDateString("en-KE", { weekday: "short", timeZone: "UTC" }),
+      day: dt.getUTCDate(),
+    };
+  });
+}
+
+// Display only. The database recalculates the real deposit when the booking is created.
+export function depositFor(price: number, type: string, value: number) {
+  if (type === "fixed") return Math.min(value, price);
+  if (type === "percent") return Math.round(((price * value) / 100) * 100) / 100;
+  return 0;
+}

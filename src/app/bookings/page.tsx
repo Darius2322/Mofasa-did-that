@@ -44,10 +44,10 @@ function List({ title, items }: { title: string; items: Row[] }) {
       <h2 className="text-lg font-semibold">{title}</h2>
       <ul className="mt-3 space-y-3">
         {items.map((b) => (
-          <li key={b.id} className="rounded-2xl border border-line p-4">
+          <li key={b.id} className="relative rounded-2xl border border-line p-4 transition-colors hover:border-brand-500">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-base font-semibold">{b.service_name}</p>
+                <Link href={`/bookings/${b.id}`} className="text-base font-semibold after:absolute after:inset-0">{b.service_name}</Link>
                 <p className="text-sm text-muted">{b.professionals?.display_name}</p>
               </div>
               <span className="shrink-0 rounded-full bg-brand-100 px-2.5 py-1 text-xs font-semibold text-brand-600">

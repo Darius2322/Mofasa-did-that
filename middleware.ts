@@ -29,10 +29,10 @@ export async function middleware(request: NextRequest) {
   if (!user) {
     const login = request.nextUrl.clone();
     login.pathname = "/login";
-    login.search = `?next=${encodeURIComponent(request.nextUrl.pathname)}`;
+    login.search = `?next=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`;
     return NextResponse.redirect(login);
   }
   return response;
 }
 
-export const config = { matcher: ["/bookings/:path*", "/account/:path*"] };
+export const config = { matcher: ["/bookings/:path*", "/account/:path*", "/book/:path*"] };
