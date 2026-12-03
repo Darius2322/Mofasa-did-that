@@ -5,6 +5,8 @@ import { CheckCircle2, Clock } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { UUID_RE, formatDateTime, formatKes, formatTime } from "@/lib/format";
 import { paymentLabel, statusLabel } from "@/lib/labels";
+import { mpesaConfigured } from "@/lib/mpesa";
+import PayWithMpesa from "@/components/PayWithMpesa";
 
 export const metadata: Metadata = { title: "Booking details" };
 export const dynamic = "force-dynamic";
@@ -41,6 +43,9 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
     .maybeSingle();
   const b = data as unknown as B | null;
   if (!b) notFound();
+  const { data: { user: me } } = await sb.auth.getUser();
+  const { data: prof } = await sb.from("profiles").select("phone").eq("id", me?.id ?? "00000000-0000-0000-0000-000000000000").maybeSingle();
+  const phone = prof?.phone ?? "";
 
   const holding = b.status === "awaiting_payment" && b.hold_expires_at && new Date(b.hold_expires_at).getTime() > Date.now();
   const loc = b.locations ? [b.locations.address, b.locations.name, b.locations.city].filter(Boolean).join(", ") : null;
@@ -67,8 +72,12 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
 
       {holding && b.hold_expires_at && (
         <p className="mt-5 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-700">
-          We are holding this time until {formatTime(b.hold_expires_at)}. Online payment with M-Pesa is coming soon.
+          We are holding this time until {formatTime(b.hold_expires_at)}.{mpesaConfigured() ? "" : " Online payment with M-Pesa is coming soon."}
         </p>
+      )}
+
+      {holding && mpesaConfigured() && (
+        <PayWithMpesa bookingId={b.id} amount={Number(b.amount_due_now_kes) - Number(b.amount_paid_kes)} waiting={b.payment_status === "pending"} defaultPhone={phone} />
       )}
 
       <div className="mt-6 rounded-2xl border border-line">
