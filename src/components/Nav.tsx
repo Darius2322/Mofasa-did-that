@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { CalendarDays, Home, Search, UserRound } from "lucide-react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import NotificationBell from "./NotificationBell";
 
 const items = [
   { href: "/", label: "Home", Icon: Home },
@@ -21,7 +22,7 @@ export default function Nav() {
     <>
       <header className="flex items-center justify-between px-5 pt-5 md:hidden">
         <Link href="/" aria-label="Mofasa Did That home"><Logo /></Link>
-        <ThemeToggle />
+        <div className="flex items-center gap-2"><NotificationBell /><ThemeToggle /></div>
       </header>
 
       <header className="sticky top-0 z-30 hidden border-b border-line bg-page md:block">
@@ -39,7 +40,7 @@ export default function Nav() {
                 </Link>
               ))}
             </nav>
-            <ThemeToggle />
+            <div className="flex items-center gap-2"><NotificationBell /><ThemeToggle /></div>
           </div>
         </div>
       </header>
